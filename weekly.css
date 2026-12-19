@@ -394,6 +394,10 @@ canvas{
   position:relative;
   width:calc(100% - 32px);
   max-width:520px;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  display:flex;
+  flex-direction:column;
   background:#ffffff;
   border-radius:18px;
   box-shadow:0 14px 40px rgba(0, 0, 0, 0.24);
@@ -490,6 +494,50 @@ canvas{
   .notice-modal-button{
     font-size:22px;
     padding:16px 16px;
+  }
+
+}
+
+
+
+/* 多則臨時公告 */
+.notice-modal-header{
+  flex-shrink:0;
+}
+
+.notice-modal-list{
+  flex:0 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  margin-bottom:26px;
+  overflow-wrap:anywhere;
+}
+
+.notice-modal-item + .notice-modal-item{
+  border-top:1px solid #dddddd;
+  margin-top:20px;
+  padding-top:20px;
+}
+
+.notice-modal-item .notice-modal-message{
+  margin-bottom:0;
+}
+
+.notice-modal-button{
+  flex-shrink:0;
+}
+
+@media (max-width: 600px){
+
+  .notice-modal-list{
+    margin-bottom:28px;
+  }
+
+  .notice-modal-item + .notice-modal-item{
+    margin-top:22px;
+    padding-top:22px;
   }
 
 }
