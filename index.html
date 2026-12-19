@@ -105,9 +105,7 @@
       <button id="noticeModalClose" class="notice-modal-close" type="button">×</button>
     </div>
 
-    <h2 id="noticeModalTitle" class="notice-modal-title"></h2>
-
-    <div id="noticeModalMessage" class="notice-modal-message"></div>
+    <div id="noticeModalList" class="notice-modal-list"></div>
 
     <button id="noticeModalConfirm" class="notice-modal-button" type="button">
       關閉視窗
@@ -406,18 +404,45 @@ const NOTICE_API_URL =
   "https://script.google.com/macros/s/AKfycbwM7YK8uB0_Pcgge6qktmdnBWMpWrCf3zjAla2LHvdyJ8u5RWyEiNW6SO_wIsxoDHFC/exec?action=getNotice";
 
 function loadNotice(data) {
+  const modal = document.getElementById("noticeModal");
+  const list = document.getElementById("noticeModalList");
+
+  if (!modal || !list) return;
+
+  list.innerHTML = "";
+  modal.style.display = "none";
+
   if (!data || data.show !== true) return;
 
-  const modal = document.getElementById("noticeModal");
-  const title = document.getElementById("noticeModalTitle");
-  const message = document.getElementById("noticeModalMessage");
+  const notices = Array.isArray(data.notices)
+    ? data.notices
+    : [{
+        title: data.title,
+        message: data.message
+      }];
 
-  if (!modal || !title || !message) return;
+  if (!notices.length) return;
 
-  title.textContent = data.title || "臨時公告";
-  message.textContent = data.message || "";
+  notices.forEach(function(notice) {
+    const item = document.createElement("div");
+    item.className = "notice-modal-item";
+
+    const title = document.createElement("h2");
+    title.className = "notice-modal-title";
+    title.textContent = notice.title || "臨時公告";
+
+    const message = document.createElement("div");
+    message.className = "notice-modal-message";
+    message.textContent = notice.message || "";
+
+    item.appendChild(title);
+    item.appendChild(message);
+
+    list.appendChild(item);
+  });
 
   modal.style.display = "flex";
+  list.scrollTop = 0;
 }
 
 function closeNoticeModal() {
