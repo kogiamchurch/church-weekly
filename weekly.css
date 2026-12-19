@@ -516,9 +516,9 @@ canvas{
 }
 
 .notice-modal-item + .notice-modal-item{
-  border-top:1px solid #dddddd;
-  margin-top:20px;
-  padding-top:20px;
+  border-top:2px solid #b8b8b8;
+  margin-top:24px;
+  padding-top:24px;
 }
 
 .notice-modal-item .notice-modal-message{
